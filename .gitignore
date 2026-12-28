@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tgz
+*.tsbuildinfo
+
+# Local reports and share cards
+agent-wrapped-*.html
+agent-wrapped-*.png
+
+# Test output, caches and logs
+coverage/
+.cache/
+*.log
+
+# Local environment and planning tools
+.env
+.env.*
+!.env.example
+/.agents/
+/skills-lock.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

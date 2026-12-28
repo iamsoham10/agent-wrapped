@@ -1,0 +1,14 @@
+{
+  "sessionId": "legacy",
+  "customTitle": "PRIVATE-SECRET",
+  "requests": [
+    { "timestamp": 1772323200000, "message": "PRIVATE-SECRET", "response": ["PRIVATE-SECRET"] },
+    { "timestamp": 1772323200200, "isHidden": true },
+    { "timestamp": 1772323200300, "isSystemInitiated": true },
+    { "timestamp": 1772323200400, "hiddenFromTranscript": true },
+    { "timestamp": 1772323200500, "requestHiddenFromTranscript": true },
+    { "message": "undated" },
+    { "timestamp": "invalid" }
+  ],
+  "pendingRequests": [{ "timestamp": 1772323200600 }]
+}

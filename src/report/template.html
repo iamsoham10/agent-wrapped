@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Wrapped · {{year}}</title>
+<style>{{styles}}</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#start"><span class="logo">&gt;_</span> agent<span>wrapped</span></a>
+    <div class="status"><i></i> LOCAL <span>ONLY</span></div>
+  </div>
+  <div id="progress"></div>
+</header>
+<main>
+<section id="start">
+  <div class="frame hero">
+    <div class="intro">
+      <p class="label">VS CODE CHAT <em>/</em> YEAR IN REVIEW</p>
+      <h1>Your {{year}},<br><span>compiled.</span><i class="cursor"></i></h1>
+      <p class="sub">Your year with AI agents, one prompt at a time.</p>
+      <a class="button" href="#numbers">Run recap <b>↓</b></a>
+    </div>
+    <svg class="computer" viewBox="0 0 440 400" aria-hidden="true">
+      <defs>
+        <pattern id="vents" patternUnits="userSpaceOnUse" width="8" height="6"><rect width="8" height="3" fill="#062c24"/></pattern>
+        <pattern id="keys" patternUnits="userSpaceOnUse" width="18" height="10"><rect width="15" height="7" fill="#10271e"/></pattern>
+        <pattern id="scan" patternUnits="userSpaceOnUse" width="2" height="4"><rect width="2" height="1" fill="#57ffae" opacity=".12"/></pattern>
+        <path id="spark" d="M-3 -14H3V-5H6V-3H14V3H6V5H3V14H-3V5H-6V3H-14V-3H-6V-5H-3Z"/>
+      </defs>
+      <g fill="#5de4f5"><use href="#spark" x="68" y="116"/><use href="#spark" x="381" y="243"/><use href="#spark" transform="translate(305 33) scale(.55)"/></g>
+      <g fill="#81ff9e"><use href="#spark" x="364" y="79"/><use href="#spark" transform="translate(46 267) scale(.55)"/><use href="#spark" transform="translate(122 54) scale(.6)"/></g>
+      <g fill="none" stroke="#28684a" stroke-width="2"><path d="M33 175h9m-4-5v10M390 148h10m-5-5v10M341 326h12m-6-6v12M201 38h10m-5-5v10"/></g>
+      <g shape-rendering="crispEdges">
+        <path fill="#09281d" d="M56 340h307v8H56zM93 353h203v4H93z"/>
+        <path fill="none" stroke="#51c57b" stroke-width="6" d="M298 223h45v12h10v48h-10v10h-28v27h-52"/>
+        <path fill="#26684c" d="M129 70h172v6h14v6h12v8h8v133h-7v12h-12v9H123z"/>
+        <path fill="#0e412f" d="M296 97h37v125h-37z"/>
+        <path fill="url(#vents)" d="M304 144h23v58h-23z"/>
+        <path fill="#78e89a" d="M101 70h183v6h9v9h5v147h-6v8h-9v5H101v-5h-9v-8h-5V85h5v-9h9z"/>
+        <path fill="#ceffcb" d="M101 70h183v6H101v6h-7v150h-7V85h5v-9h9z"/>
+        <path fill="#38a66d" d="M292 86h6v146h-6v8h-9v5H101v-5h175v-6h9V92h7z"/>
+        <path fill="#246044" d="M113 90h157v6h7v103h-7v7H113v-7h-7V96h7z"/>
+        <rect x="113" y="97" width="157" height="103" fill="#071e18"/>
+        <path fill="#99ff9d" d="M148 119h11v9h10v9h10v9h10v9h-10v9h-10v9h-10v9h-11v-12h9v-9h10v-9h6v-4h-6v-9h-10v-8h-9zM194 172h44v10h-44z"/>
+        <rect x="113" y="97" width="157" height="103" fill="url(#scan)"/>
+        <path fill="#0b4833" d="M112 218h38v6h-38zM254 216h16v10h-16z"/>
+        <rect x="257" y="218" width="10" height="5" fill="#5df7ff"/>
+        <path fill="#29734e" d="M123 245h153v12h25v29H99v-29h24z"/>
+        <path fill="#94eda0" d="M99 253h190v30H99z"/>
+        <path fill="#16513a" d="M114 262h49v12h-49zM184 263h87v6h-87z"/>
+        <path fill="#48ac71" d="M99 282h190v6H99z"/>
+        <path fill="#3a9865" d="M78 309h223v26H65v-14h13z"/>
+        <path fill="#9efab2" d="M90 290h188v7h9v10h8v9h6v11H65v-11h7v-9h8v-10h10z"/>
+        <g transform="matrix(1 0 -.42 1 98 295)"><path fill="url(#keys)" d="M0 0h172v27H0z"/><path fill="#091f19" d="M43 20h91v7H43z"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+<section id="numbers">
+  <div class="frame">
+    <p class="label">Activity log</p>
+    <h2>You sent<br><span>{{prompts}}</span> {{promptLabel}}.</h2>
+    <dl><div><dt>Sessions</dt><dd>{{sessions}}</dd></div><div><dt>Active days</dt><dd>{{days}}</dd></div></dl>
+    <p class="note">Based on visible prompts in retained VS Code Chat history across providers, using local dates.</p>
+    <a href="#months" class="next">Find my peak month ↓</a>
+  </div>
+</section>
+<section id="months">
+  <div class="frame">
+    <p class="label">Monthly activity</p>
+    <h2><span>{{month}}</span> took the lead.</h2>
+    <p class="sub">Your busiest month hit {{peak}} {{peakLabel}}.</p>
+    <ol class="chart" aria-label="Prompts by month">{{chart}}</ol>
+    <a href="#{{next}}" class="next">Continue ↓</a>
+  </div>
+</section>
+<!-- projects -->
+<section id="projects">
+  <div class="frame">
+    <p class="label">Workspace ranking <em>/</em> Private</p>
+    <h2>Your <span>top workspaces.</span></h2>
+    <p class="sub">Ranked by prompts in named workspaces.</p>
+    <ol class="projects">{{projects}}</ol>
+    <a href="#streak" class="next">Check my streak ↓</a>
+  </div>
+</section>
+<!-- end projects -->
+<section id="streak">
+  <div class="frame">
+    <p class="label">Longest streak</p>
+    <h2><span>{{streak}}</span> {{dayLabel}}<br>in a row.</h2>
+    <p class="sub">Your longest run of consecutive days with a prompt.</p>
+    <a class="button" href="#recap">See my card <b>↓</b></a>
+  </div>
+</section>
+<section id="recap">
+  <div class="frame finale">
+    <div>
+      <p class="label">Recap complete</p>
+      <h2>Your {{year}},<br><span>wrapped.</span></h2>
+      <p class="sub">Share the PNG. Keep this HTML private because it can contain workspace names.</p>
+      <button class="button" type="button" id="download">Download PNG <b>↓</b></button>
+      <p id="message" role="status"></p>
+      <a href="#start" class="next">Back to top ↑</a>
+    </div>
+    <canvas width="1080" height="1080" aria-label="{{year}} recap. Prompts sent {{prompts}}. Sessions {{sessions}}. Active days {{days}}."></canvas>
+  </div>
+</section>
+</main>
+<nav aria-label="Chapters"></nav>
+<script>const stats = {{data}};{{script}}</script>
+</body>
+</html>

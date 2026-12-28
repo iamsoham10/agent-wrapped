@@ -1,0 +1,22 @@
+{
+  "name": "@your-scope/agent-wrapped",
+  "version": "1.0.0",
+  "description": "Your 2026 VS Code Chat year in review, generated entirely on your machine.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "agent-wrapped": "dist/cli.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=22" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc && node scripts/assets.mjs",
+    "start": "node dist/cli.js",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.3"
+  }
+}

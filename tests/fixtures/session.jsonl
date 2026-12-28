@@ -1,0 +1,7 @@
+{"kind":0,"v":{"sessionId":"log","requests":[{"timestamp":1772323200000,"message":{"text":"PRIVATE-SECRET"}}]}}
+{"kind":2,"k":["requests"],"v":[{"timestamp":1772323300000},{"timestamp":1772323400000}]}
+{"kind":1,"k":["requests",0,"hiddenFromTranscript"],"v":true}
+{"kind":2,"k":["requests",1,"response"],"v":[{"value":"PRIVATE-SECRET"}]}
+{"kind":2,"k":["requests"],"i":2,"v":[{"timestamp":1772323500000,"isSystemInitiated":true}]}
+{"kind":3,"k":["requests",2,"isSystemInitiated"]}
+{"kind":1,"k":["requests",1,"timestamp"],"v":1772323600000}
