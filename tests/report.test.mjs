@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { render, shareStats } from '../dist/report/render.js';
 import { analyze } from '../dist/analytics.js';
 
-const stats = analyze([{ workspaceName: 'PRIVATE</script><img src=x>{{data}}', workspaceId: 'internal-id',
+const stats = analyze([{ provider: 'vscode', id: 'session', workspaceName: 'PRIVATE</script><img src=x>{{data}}', workspaceId: 'internal-id',
   prompts: [{timestamp: new Date(2026, 5, 1).getTime()}] }]);
 
 test('offline report escapes labels and exposes only allowlisted numbers to scripts', () => {
@@ -23,4 +23,5 @@ test('without workspace names, the story skips the private chapter', () => {
   assert.match(html, /href="#streak"/);
   assert.match(html, /<span>1<\/span> prompt\./);
   assert.match(html, /hit 1 prompt\./);
+  assert.match(html, /Your year with <span>VS Code Chat/);
 });

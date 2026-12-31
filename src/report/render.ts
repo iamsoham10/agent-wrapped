@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { ShareStats, WrappedStats } from '../types.js';
+import { agents, type ShareStats, type WrappedStats } from '../types.js';
 
 const asset = (name: string) => readFileSync(new URL(name, import.meta.url), 'utf8');
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -19,6 +19,15 @@ export function shareStats(stats: WrappedStats): ShareStats {
 export function render(stats: WrappedStats): string {
   const safe = shareStats(stats);
   const peak = safe.monthlyPrompts[safe.busiestMonth];
+  const leader = stats.agents[0];
+  const headline = stats.agents.length === 1 ? 'Your year with <span>' + agents[leader.provider] + '.</span>'
+    : leader.totalPrompts === stats.agents[1].totalPrompts ? 'A <span>tie</span> at the top.'
+    : '<span>' + agents[leader.provider] + '</span> led the way.';
+  const breakdown = stats.agents.map(agent => `<tr>
+    <th scope="row">${agents[agent.provider]}</th>
+    <td><i style="width:${100 * agent.totalPrompts / leader.totalPrompts}%"></i></td>
+    <td>${fmt(agent.totalPrompts)}</td><td>${fmt(agent.totalSessions)}</td>
+  </tr>`).join('');
   const chart = safe.monthlyPrompts.map((value, i) =>
     `<li class="${i === safe.busiestMonth ? 'peak' : ''}" title="${months[i]} · ${fmt(value)}">
       <span>${fmt(value)}</span>
@@ -30,11 +39,13 @@ export function render(stats: WrappedStats): string {
   const values: Record<string, string> = {
     styles: asset('styles.css'), script: asset('share.js'), data: JSON.stringify(safe),
     year: String(safe.year), prompts: fmt(safe.totalPrompts), sessions: fmt(safe.totalSessions),
+    workspacePrompts: fmt(stats.workspacePrompts),
     days: fmt(safe.activeDays), month: months[safe.busiestMonth], peak: fmt(peak),
     promptLabel: safe.totalPrompts === 1 ? 'prompt' : 'prompts',
     peakLabel: peak === 1 ? 'prompt' : 'prompts',
     streak: fmt(safe.longestStreak), dayLabel: safe.longestStreak === 1 ? 'day' : 'days',
-    chart, projects, next: projects ? 'projects' : 'streak'
+    chart, projects, headline, breakdown, count: fmt(stats.agents.length),
+    next: projects ? 'projects' : 'streak'
   };
   let template = asset('template.html');
   if (!projects) template = template.replace(/<!-- projects -->[\s\S]*?<!-- end projects -->/, '');

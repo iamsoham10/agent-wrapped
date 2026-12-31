@@ -2,16 +2,17 @@
 import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { createInterface } from 'node:readline';
-import { discover } from './providers/vscode/discover.js';
+import { ask, requestAccess } from './permissions.js';
+import { providers, scan } from './providers/index.js';
 import { analyze } from './analytics.js';
 import { render } from './report/render.js';
 import { YEAR } from './types.js';
 
 const usage = `Usage: agent-wrapped [--help | --version]
 
-Preview your ${YEAR} VS Code Chat activity. Confirm to save a private
-offline HTML report in this directory. No session data is uploaded.`;
+Choose local agents to analyze for ${YEAR}. Each run requires interactive
+permission before discovery and separate confirmation to save private HTML.
+No session data is uploaded.`;
 
 async function save(html: string) {
   for (let n = 1; ; n++) {
@@ -22,19 +23,6 @@ async function save(html: string) {
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
     }
-  }
-}
-
-async function confirm() {
-  if (!process.stdin.isTTY || !process.stdout.isTTY) return false;
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  try {
-    rl.setPrompt('  Generate your Wrapped? (y/N) ');
-    rl.prompt();
-    for await (const answer of rl) return /^y(es)?$/i.test(answer.trim());
-    return false;
-  } finally {
-    rl.close();
   }
 }
 
@@ -49,27 +37,37 @@ async function main(args: string[]) {
     return;
   }
   console.log(`\n  > AGENT WRAPPED ${YEAR}\n    Your year with AI agents.\n`);
-  const { found, sessions, skipped } = await discover();
-  if (skipped) console.warn(`  Skipped ${skipped} unreadable, invalid or unsupported items. Counts may be incomplete.`);
-  if (!found) {
-    console.log('  No accessible VS Code Stable user directory found. Check the default desktop installation.');
+  const approved = await requestAccess(providers());
+  if (!approved.length) {
+    console.log('  No session history accessed. No report saved.');
     return;
   }
-  const stats = analyze(sessions);
+  console.log('\n  Reading approved session history...');
+  const results = await scan(approved);
+  const stats = analyze(results.flatMap(result => result.sessions));
+  results.forEach(({ provider, status, skipped, warnings }, index) => {
+    const count = stats?.agents.find(a => a.provider === provider)?.totalSessions ?? 0;
+    const label = count ? count + (count === 1 ? ' session' : ' sessions')
+      : status === 'unavailable' ? 'Unavailable'
+      : status === 'not-found' ? 'No history found' : 'No qualifying activity';
+    console.log('  ' + approved[index].name.padEnd(20) + label);
+    if (skipped) console.warn('    Skipped ' + skipped + ' items. Counts may be incomplete.');
+    for (const warning of warnings) console.warn('    ' + warning);
+  });
   if (!stats) {
-    console.log(sessions.length ? `  No visible prompts dated ${YEAR} in retained VS Code Chat history.`
-      : '  No readable chats found in the standard VS Code Stable history folders.');
+    console.log(`  No visible prompts dated ${YEAR} in readable, approved history.`);
     return;
   }
-  console.log(`  ✓ Analyzed retained VS Code Chat history locally.\n`);
+  console.log('\n  ✓ Analyzed retained activity locally.\n');
   for (const [count, label] of [
-    [stats.totalPrompts, 'prompt'], [stats.totalSessions, 'session'], [stats.activeDays, 'active day']
+    [stats.totalPrompts, 'prompt'], [stats.totalSessions, 'session'],
+    [stats.activeDays, 'active day'], [stats.agents.length, 'active agent']
   ] as const) {
     console.log(`  ${count.toLocaleString('en-US').padStart(8)} ${label}${count === 1 ? '' : 's'}`);
   }
   console.log('\n  The private HTML may include workspace names.');
-  if (!await confirm()) {
-    console.log('  No report saved. Run in an interactive terminal to export.');
+  if (!/^y(es)?$/i.test((await ask('  Generate your Wrapped? (y/N) ')).trim())) {
+    console.log('  No report saved.');
     return;
   }
   try {

@@ -87,3 +87,21 @@ nav a[aria-current]::after,nav a:hover::after { background:var(--green) }
   :root { scroll-behavior:auto }
   * { animation:none!important; transition:none!important }
 }
+#agents h2 { font-size:clamp(32px,4.9vw,68px) }
+#agents table { border-collapse:collapse; margin-top:32px; width:100%; font-size:clamp(14px,1.6vw,22px) }
+#agents th { text-align:left }
+#agents th, #agents td { padding:12px 0; border-bottom:1px solid var(--line) }
+#agents thead th { color:var(--dim); font-size:.82em; font-weight:normal }
+#agents tr > :nth-child(n+3) { text-align:right; width:14% }
+#agents td:nth-child(3) { color:var(--green); font-weight:bold }
+#agents tr > :nth-child(2) { width:43%; padding:0 2% }
+#agents td i { display:block; height:14px; background:repeating-linear-gradient(90deg,#468571 0 7px,transparent 7px 10px) }
+#agents tr:first-child td i { background:repeating-linear-gradient(90deg,var(--green) 0 7px,transparent 7px 10px) }
+@media (max-width:760px) {
+  dl { gap:4%; justify-content:space-between }
+  dt { font-size:clamp(10px,3vw,14px) }
+  #agents tr > :nth-child(2) { width:19% }
+  #agents tr > :nth-child(n+3) { width:21% }
+  #agents th, #agents td { overflow-wrap:anywhere }
+  #agents table { table-layout:fixed }
+}

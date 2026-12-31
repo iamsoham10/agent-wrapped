@@ -64,7 +64,7 @@ function drawCard(data) {
   item(70, 855, 'PEAK MONTH', months[data.busiestMonth]);
   item(555, 855, 'LONGEST STREAK', data.longestStreak + (data.longestStreak === 1 ? ' day' : ' days'));
   rect(66, 962, 948, 2, '#354d45');
-  text('// VS CODE CHAT', 70, 1025, 29, cyan);
+  text('// AI AGENTS', 70, 1025, 29, cyan);
   text('[ compiled locally ]', 660, 1025, 29, faded);
 }
 
@@ -81,6 +81,6 @@ document.getElementById('download').addEventListener('click', () => {
     link.download = 'agent-wrapped-' + stats.year + '.png';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-    message.textContent = 'PNG prepared without workspace names.';
+    message.textContent = 'PNG prepared without agent or workspace names.';
   }, 'image/png');
 });

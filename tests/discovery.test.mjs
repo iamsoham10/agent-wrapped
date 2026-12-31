@@ -14,7 +14,7 @@ test('standard stable data roots across platforms', () => {
 
 test('missing installation and malformed files do not prevent discovery', async t => {
   const { root, workspace, fixture } = sandbox(t);
-  assert.deepEqual(await discover(root), { found: false, skipped: 0, sessions: [] });
+  assert.deepEqual(await discover(root), { provider: 'vscode', status: 'not-found', skipped: 0, sessions: [], warnings: [] });
   const path = workspace();
   fixture(path);
   writeFileSync(join(path, 'corrupt.jsonl'), 'PRIVATE-SECRET');

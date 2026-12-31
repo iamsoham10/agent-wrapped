@@ -19,7 +19,7 @@
 <section id="start">
   <div class="frame hero">
     <div class="intro">
-      <p class="label">VS CODE CHAT <em>/</em> YEAR IN REVIEW</p>
+      <p class="label">AI AGENTS <em>/</em> YEAR IN REVIEW</p>
       <h1>Your {{year}},<br><span>compiled.</span><i class="cursor"></i></h1>
       <p class="sub">Your year with AI agents, one prompt at a time.</p>
       <a class="button" href="#numbers">Run recap <b>↓</b></a>
@@ -64,8 +64,19 @@
   <div class="frame">
     <p class="label">Activity log</p>
     <h2>You sent<br><span>{{prompts}}</span> {{promptLabel}}.</h2>
-    <dl><div><dt>Sessions</dt><dd>{{sessions}}</dd></div><div><dt>Active days</dt><dd>{{days}}</dd></div></dl>
-    <p class="note">Based on visible prompts in retained VS Code Chat history across providers, using local dates.</p>
+    <dl><div><dt>Sessions</dt><dd>{{sessions}}</dd></div><div><dt>Active days</dt><dd>{{days}}</dd></div><div><dt>Active agents</dt><dd>{{count}}</dd></div></dl>
+    <p class="note">Based on retained prompts from your selected agents, using local dates. Deleted or incomplete history can affect the totals.</p>
+    <a href="#agents" class="next">Meet my agents ↓</a>
+  </div>
+</section>
+<section id="agents">
+  <div class="frame">
+    <p class="label">Your agents <em>/</em> Private</p>
+    <h2>{{headline}}</h2>
+    <table aria-label="Agent activity ranked by prompt count">
+      <thead><tr><th scope="col">Agent</th><th aria-hidden="true"></th><th scope="col">Prompts</th><th scope="col">Sessions</th></tr></thead>
+      <tbody>{{breakdown}}</tbody>
+    </table>
     <a href="#months" class="next">Find my peak month ↓</a>
   </div>
 </section>
@@ -83,7 +94,7 @@
   <div class="frame">
     <p class="label">Workspace ranking <em>/</em> Private</p>
     <h2>Your <span>top workspaces.</span></h2>
-    <p class="sub">Ranked by prompts in named workspaces.</p>
+    <p class="sub">Ranked by prompt count. {{workspacePrompts}} of {{prompts}} prompts could be linked to a workspace.</p>
     <ol class="projects">{{projects}}</ol>
     <a href="#streak" class="next">Check my streak ↓</a>
   </div>
@@ -102,7 +113,7 @@
     <div>
       <p class="label">Recap complete</p>
       <h2>Your {{year}},<br><span>wrapped.</span></h2>
-      <p class="sub">Share the PNG. Keep this HTML private because it can contain workspace names.</p>
+      <p class="sub">Share the PNG. Keep this HTML private because it includes your agents and may show workspace names.</p>
       <button class="button" type="button" id="download">Download PNG <b>↓</b></button>
       <p id="message" role="status"></p>
       <a href="#start" class="next">Back to top ↑</a>

@@ -1,7 +1,7 @@
 {
   "name": "@your-scope/agent-wrapped",
   "version": "1.0.0",
-  "description": "Your 2026 VS Code Chat year in review, generated entirely on your machine.",
+  "description": "A local 2026 year in review for coding agents, with explicit permission before discovery.",
   "type": "module",
   "license": "MIT",
   "bin": { "agent-wrapped": "dist/cli.js" },

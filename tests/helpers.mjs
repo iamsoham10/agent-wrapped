@@ -6,7 +6,7 @@ import { userRoot } from '../dist/providers/vscode/discover.js';
 export function sandbox(t) {
   const dir = mkdtempSync(join(tmpdir(), 'agent-wrapped-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const env = { ...process.env, APPDATA: dir, XDG_CONFIG_HOME: dir, HOME: dir, USERPROFILE: dir };
+  const env = { ...process.env, APPDATA: dir, LOCALAPPDATA: dir, XDG_CONFIG_HOME: dir, XDG_DATA_HOME: '', HOME: dir, USERPROFILE: dir };
   const root = userRoot(process.platform, dir, env);
   function workspace(id = 'abc', metadata = { folder: 'file:///private/project%20one' }) {
     const folder = join(root, 'workspaceStorage', id);
