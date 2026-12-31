@@ -1,10 +1,10 @@
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, realpathSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { userRoot } from '../dist/providers/vscode/discover.js';
 
 export function sandbox(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'agent-wrapped-'));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'agent-wrapped-')));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const env = { ...process.env, APPDATA: dir, LOCALAPPDATA: dir, XDG_CONFIG_HOME: dir, XDG_DATA_HOME: '', HOME: dir, USERPROFILE: dir };
   const root = userRoot(process.platform, dir, env);
