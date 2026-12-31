@@ -2,6 +2,11 @@
 
 Review your year with Cursor, VS Code Chat, Claude Code, Codex, Gemini CLI, OpenCode, Zed and Antigravity. One offline HTML report compares the sources you choose, shows your busiest month and workspaces, and calculates your longest streak. Download a square PNG with just the combined numbers.
 
+## Use
+```sh
+npx @soham_chitale/agent-wrapped
+```
+
 ## Run locally
 
 Use Node.js 22 or newer.
